@@ -22,8 +22,8 @@
   </head>
   <body class="bg-paper text-ink selection:bg-orange selection:text-ink antialiased">
     <!-- 1. Bar Mikro (Header Atas) -->
-    <header class="w-full border-b border-line bg-paper/90 backdrop-blur-sm sticky top-0 z-40 py-3.5 px-6 lg:px-12">
-      <div class="mx-auto flex max-w-[1440px] items-center justify-between text-xs font-mono font-medium">
+    <header class="w-full border-b border-line bg-paper/90 backdrop-blur-sm sticky top-0 z-40 py-3.5">
+      <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-12 flex items-center justify-between text-xs font-mono font-medium">
         <a href="#hero" class="text-ink font-bold tracking-tight hover:text-orange transition no-underline flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-orange inline-block"></span>
           <span>AGNA ARYAPUTRA RAHMAN / PORTFOLIO</span>
@@ -40,93 +40,113 @@
 
     <main id="main-content">
       <!-- 2. Hero Section -->
-      <section id="hero" class="relative mx-auto w-full max-w-[1440px] px-6 lg:px-12 pt-16 pb-24 lg:pt-24 lg:pb-32 overflow-hidden">
-        <div class="grid grid-cols-12 gap-8 items-center">
-          <!-- Kolom Kiri: Tipografi Editorial Raksasa -->
-          <div class="col-span-12 lg:col-span-7 z-10">
-            <!-- Label Kategori Mono -->
-            <div class="hero-fade-item mb-6">
-              <span class="font-mono text-xs uppercase tracking-[.14em] text-ink-soft border-b border-line pb-1">
-                REKAYASA PERANGKAT KERAS &amp; SISTEM WEB
-              </span>
+      <section id="hero" class="relative w-full border-b border-line overflow-x-clip">
+        <!-- 3D Lanyard Canvas Container (Menempel tepat di bawah garis hairline bar mikro) -->
+        <div class="hidden lg:block absolute top-0 right-0 w-full h-full pointer-events-none z-20">
+          <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-12 h-full flex justify-end">
+            <div class="w-full lg:w-[41.666667%] h-full relative pointer-events-auto">
+              <div
+                id="lanyard-canvas-container"
+                class="absolute inset-0 w-full h-full"
+                style="filter: drop-shadow(0 20px 30px rgba(22, 20, 18, 0.22));"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-12 relative flex flex-col justify-between min-h-[540px] lg:min-h-[calc(100vh-49px-80px)] pt-8 pb-6 lg:pt-10 lg:pb-8">
+          <div class="grid grid-cols-12 gap-6 lg:gap-8 items-center my-auto">
+            <!-- Kolom Kiri: Tipografi Editorial Raksasa -->
+            <div class="col-span-12 lg:col-span-7 z-10">
+              <!-- Label Kategori Mono -->
+              <div class="hero-fade-item mb-3 lg:mb-4">
+                <span class="font-mono text-xs uppercase tracking-[.14em] text-ink-soft border-b border-line pb-1">
+                  REKAYASA PERANGKAT KERAS &amp; SISTEM WEB
+                </span>
+              </div>
+
+              <!-- Headline H1 Archivo 900 Raksasa -->
+              <h1 class="font-black leading-[.9] tracking-[-.045em] text-[clamp(2.5rem,5.5vw,5.5rem)] uppercase text-ink mb-4 lg:mb-6">
+                <span class="block overflow-hidden">
+                  <span class="hero-line-inner block">REKAYASA</span>
+                </span>
+                <span class="block overflow-hidden">
+                  <span class="hero-line-inner block text-orange">FISIK &amp; KODE</span>
+                </span>
+                <span class="block overflow-hidden">
+                  <span class="hero-line-inner block">YANG PRESISI.</span>
+                </span>
+              </h1>
+
+              <!-- Subtitle -->
+              <p class="hero-fade-item text-ink-soft text-base sm:text-lg max-w-xl leading-relaxed mb-6 lg:mb-8 font-normal">
+                Merancang perangkat keras mikrokontroler, kendali motor CNC, dan arsitektur aplikasi web modern tanpa dependensi yang berlebihan.
+              </p>
+
+              <!-- Aksi Utama & Sekunder -->
+              <div class="hero-fade-item flex flex-wrap items-center gap-4">
+                <a
+                  href="#proyek"
+                  class="inline-flex items-center gap-2 bg-orange px-7 py-3.5 font-extrabold text-sm uppercase tracking-wider text-ink transition hover:bg-ink hover:text-on-ink no-underline shadow-sm"
+                >
+                  <span>Lihat Proyek</span>
+                  <span>&rarr;</span>
+                </a>
+                <a
+                  href="#kontak"
+                  class="inline-flex items-center gap-2 border-2 border-ink px-7 py-3 font-bold text-sm uppercase tracking-wider text-ink transition hover:bg-ink hover:text-on-ink no-underline"
+                >
+                  <span>Kontak Langsung</span>
+                </a>
+              </div>
             </div>
 
-            <!-- Headline H1 Archivo 900 Raksasa -->
-            <h1 class="font-black leading-[.88] tracking-[-.045em] text-[clamp(3rem,8vw,7.5rem)] uppercase text-ink mb-8">
-              <span class="block overflow-hidden">
-                <span class="hero-line-inner block">REKAYASA</span>
-              </span>
-              <span class="block overflow-hidden">
-                <span class="hero-line-inner block text-orange">FISIK &amp; KODE</span>
-              </span>
-              <span class="block overflow-hidden">
-                <span class="hero-line-inner block">YANG PRESISI.</span>
-              </span>
-            </h1>
-
-            <!-- Subtitle -->
-            <p class="hero-fade-item text-ink-soft text-lg sm:text-xl max-w-xl leading-relaxed mb-10 font-normal">
-              Merancang perangkat keras mikrokontroler, kendali motor CNC, dan arsitektur aplikasi web modern tanpa dependensi yang berlebihan.
-            </p>
-
-            <!-- Aksi Utama & Sekunder -->
-            <div class="hero-fade-item flex flex-wrap items-center gap-4">
-              <a
-                href="#proyek"
-                class="inline-flex items-center gap-2 bg-orange px-8 py-4 font-extrabold text-sm uppercase tracking-wider text-ink transition hover:bg-ink hover:text-on-ink no-underline"
+            <!-- Kolom Kanan: Fallback Kartu Statis (Mobile / Reduced-Motion / No-JS) -->
+            <div class="col-span-12 lg:col-span-5 relative min-h-[400px] lg:min-h-[460px] flex items-center justify-center">
+              <!-- Fallback Kartu Statis (HTML/CSS) untuk Mobile / Reduced-Motion / No-JS -->
+              <div
+                id="static-lanyard-card"
+                class="relative mt-16 lg:mt-0 w-72 sm:w-80 border-2 border-ink bg-ink text-on-ink shadow-2xl transition-opacity duration-300 pointer-events-auto"
               >
-                <span>Lihat Proyek</span>
-                <span>&rarr;</span>
-              </a>
-              <a
-                href="#kontak"
-                class="inline-flex items-center gap-2 border-2 border-ink px-8 py-3.5 font-bold text-sm uppercase tracking-wider text-ink transition hover:bg-ink hover:text-on-ink no-underline"
-              >
-                <span>Kontak Langsung</span>
-              </a>
+                <!-- Strap Mockup -->
+                <div class="w-10 h-16 bg-orange border-x-2 border-t-2 border-ink absolute -top-16 left-1/2 -translate-x-1/2 flex items-center justify-center">
+                  <div class="w-3.5 h-3.5 rounded-full bg-ink"></div>
+                </div>
+
+                <!-- Blok Oranye Sepertiga Atas -->
+                <div class="bg-orange p-5 border-b-2 border-ink text-ink flex flex-col justify-between h-36">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-black tracking-wider">KARTU PORTOFOLIO</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-ink"></span>
+                  </div>
+                  <!-- Inisial Besar -->
+                  <div class="text-center font-black text-5xl tracking-tight text-ink font-sans">
+                    AAR
+                  </div>
+                </div>
+
+                <!-- Area Bawah: Latar Ink dengan Teks On-Ink -->
+                <div class="p-6 space-y-4">
+                  <div>
+                    <h2 class="font-black text-xl text-on-ink tracking-tight uppercase">AGNA ARYAPUTRA RAHMAN</h2>
+                    <p class="font-mono text-xs text-sand uppercase tracking-wider mt-1">EMBEDDED &amp; CNC AUTOMATION</p>
+                  </div>
+                  <div class="font-mono text-[11px] text-[#8C8275] tracking-wide">
+                    EMBEDDED &middot; CNC AUTOMATION &middot; WEB
+                  </div>
+                  <div class="border-t border-line/30 pt-3 flex items-center justify-between font-mono">
+                    <span class="text-xs font-bold text-orange uppercase tracking-wider">GITHUB.COM/ARRXZ</span>
+                    <span class="text-[10px] text-[#8C8275] uppercase">TAHUN // 2026</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Kolom Kanan: Lanyard 3D Berfisika (Three.js + Rapier) & Fallback -->
-          <div class="col-span-12 lg:col-span-5 relative min-h-[460px] lg:min-h-[580px] flex items-center justify-center">
-            <!-- 3D Lanyard Canvas Container (Desktop Only via dynamic import) -->
-            <div id="lanyard-canvas-container" class="absolute inset-0 w-full h-full pointer-events-auto"></div>
-
-            <!-- Fallback Kartu Statis (HTML/CSS) untuk Mobile / Reduced-Motion / No-JS -->
-            <div
-              id="static-lanyard-card"
-              class="relative w-72 sm:w-80 border-2 border-ink bg-paper p-6 shadow-2xl transition-opacity duration-300 pointer-events-auto"
-            >
-              <!-- Strap Mockup -->
-              <div class="w-10 h-16 bg-orange border-x-2 border-t-2 border-ink absolute -top-16 left-1/2 -translate-x-1/2 flex items-center justify-center">
-                <div class="w-4 h-4 rounded-full bg-ink"></div>
-              </div>
-
-              <!-- Header Kartu -->
-              <div class="bg-orange -mx-6 -mt-6 p-4 border-b-2 border-ink mb-6 flex items-center justify-between">
-                <span class="font-mono text-xs font-bold text-ink uppercase tracking-wider">ID CARD // 2026</span>
-                <span class="w-2 h-2 rounded-full bg-ink"></span>
-              </div>
-
-              <div class="space-y-4">
-                <div class="photo-sand w-28 h-32 border border-ink mx-auto">
-                  <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80"
-                    alt="Foto Profil Agna Aryaputra Rahman"
-                    width="112"
-                    height="128"
-                  />
-                </div>
-                <div class="text-center">
-                  <h2 class="font-extrabold text-xl text-ink tracking-tight uppercase">AGNA ARYAPUTRA</h2>
-                  <p class="font-mono text-xs text-ink-soft uppercase tracking-wider mt-1">EMBEDDED &amp; WEB</p>
-                </div>
-                <div class="border-t border-line pt-3 text-center">
-                  <span class="font-mono text-[11px] text-ink-soft block">NO. 2026.01.AAR</span>
-                  <span class="font-mono text-[10px] text-orange-deep font-bold mt-1 block">HARDWARE &amp; WEB LAB</span>
-                </div>
-              </div>
-            </div>
+          <!-- Petunjuk Gulir Kiri Bawah Hero (Target 6) -->
+          <div class="scroll-hint mt-6 flex items-center gap-3 font-mono text-xs uppercase tracking-[.18em] text-ink-soft select-none" aria-hidden="true">
+            <span class="w-8 h-px bg-line inline-block"></span>
+            <span>GULIR</span>
           </div>
         </div>
       </section>
@@ -273,7 +293,7 @@
       <!-- 5. Bagian Tentang (Background Sand Editorial) -->
       <section id="tentang" class="bg-sand border-b-2 border-ink py-24 lg:py-32">
         <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-12">
-          <div class="grid grid-cols-12 gap-8 items-start">
+          <div class="grid grid-cols-12 gap-6 lg:gap-8 items-start">
             <!-- Foto Kecil Profil -->
             <div class="col-span-12 md:col-span-4 lg:col-span-3">
               <div class="photo-sand w-full aspect-[4/5] border-2 border-ink">
@@ -416,7 +436,7 @@
       <!-- 7. Bagian Kontak (Pita Oranye Penuh, Teks Ink) -->
       <section id="kontak" class="bg-orange text-ink py-24 lg:py-32 border-b-2 border-ink">
         <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-12">
-          <div class="grid grid-cols-12 gap-8 items-center">
+          <div class="grid grid-cols-12 gap-6 lg:gap-8 items-center">
             <div class="col-span-12 lg:col-span-8 space-y-6">
               <span class="font-mono text-xs uppercase tracking-[.14em] text-ink font-bold block">04 // HUBUNGI SAYA</span>
               <h2 class="font-black text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-ink leading-none">
@@ -473,8 +493,9 @@
     </main>
 
     <!-- 8. Footer Editorial Tipis -->
-    <footer class="w-full bg-paper py-8 px-6 lg:px-12 border-t border-line font-mono text-xs text-ink-soft">
-      <div class="mx-auto flex max-w-[1440px] flex-col sm:flex-row items-center justify-between gap-4">
+    <!-- Padding ekstra agar teks footer tidak tertutup tombol radial nav (fixed, kanan bawah) -->
+    <footer class="w-full bg-paper pt-8 pb-28 sm:pb-8 px-6 lg:px-12 border-t border-line font-mono text-xs text-ink-soft">
+      <div class="mx-auto flex max-w-[1440px] flex-col sm:flex-row items-center justify-between gap-4 sm:pr-24">
         <div>
           <span class="text-ink font-bold">AGNA ARYAPUTRA RAHMAN</span>
           <span class="block text-[11px] mt-0.5">Paper, Ink &amp; Orange Editorial Edition</span>
@@ -524,16 +545,31 @@
         </ul>
       </nav>
 
-      <!-- Tombol Pemicu Radial 64px Oranye -->
+      <!-- Tombol Pemicu Radial 64px Oranye (Target 5) -->
       <button
         type="button"
         id="radial-nav-trigger"
         aria-label="Buka menu navigasi radial"
         aria-expanded="false"
         aria-controls="radial-nav-list"
-        class="size-16 rounded-full bg-orange text-ink border-2 border-ink flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-transform cursor-pointer relative z-10"
+        class="size-16 rounded-full bg-orange text-ink border-2 border-ink flex flex-col items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-transform cursor-pointer relative z-10 select-none focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2"
       >
-        <span class="trigger-icon font-mono font-bold text-xl leading-none select-none block">+</span>
+        <svg
+          class="trigger-icon w-7 h-7 transition-transform duration-250 ease-out"
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span class="trigger-label font-mono text-[9px] font-black uppercase tracking-wider leading-none mt-0.5">MENU</span>
       </button>
     </div>
 

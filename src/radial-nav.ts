@@ -7,6 +7,7 @@ export function initRadialNav() {
   const navList = document.getElementById('radial-nav-list');
   const items = Array.from(document.querySelectorAll<HTMLElement>('.radial-item'));
   const triggerIcon = triggerBtn?.querySelector('.trigger-icon');
+  const triggerLabel = triggerBtn?.querySelector('.trigger-label');
 
   if (!navContainer || !triggerBtn || !navList || items.length === 0) {
     return;
@@ -30,8 +31,13 @@ export function initRadialNav() {
   function openMenu() {
     isOpen = true;
     btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-label', 'Tutup menu navigasi radial');
     list.classList.remove('pointer-events-none');
     list.classList.add('pointer-events-auto');
+
+    if (triggerLabel) {
+      triggerLabel.textContent = 'TUTUP';
+    }
 
     if (triggerIcon) {
       gsap.to(triggerIcon, { rotation: 45, duration: 0.25, ease: 'power2.out' });
@@ -70,8 +76,13 @@ export function initRadialNav() {
   function closeMenu() {
     isOpen = false;
     btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Buka menu navigasi radial');
     list.classList.add('pointer-events-none');
     list.classList.remove('pointer-events-auto');
+
+    if (triggerLabel) {
+      triggerLabel.textContent = 'MENU';
+    }
 
     if (triggerIcon) {
       gsap.to(triggerIcon, { rotation: 0, duration: 0.25, ease: 'power2.out' });

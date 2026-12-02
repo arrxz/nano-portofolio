@@ -18,10 +18,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 2. Dynamic Import Lanyard 3D (Desktop Only, Lazy Load, Section 7.7)
   const lanyardContainer = document.getElementById('lanyard-canvas-container');
-  if (lanyardContainer && window.innerWidth >= 1024 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const desktopMq = window.matchMedia('(min-width: 1024px)');
+  const loadLanyard = () => {
+    if (!lanyardContainer || !desktopMq.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     import('./lanyard').then(({ initLanyard }) => {
       initLanyard(lanyardContainer);
     });
+    return true;
+  };
+  // Jika dibuka di layar kecil lalu jendela dibesarkan, muat lanyard sekali saat lebar mencapai desktop.
+  if (!loadLanyard()) {
+    const onChange = () => {
+      if (loadLanyard()) desktopMq.removeEventListener('change', onChange);
+    };
+    desktopMq.addEventListener('change', onChange);
   }
 
   // 3. Salin Email & Bootstrap Toast

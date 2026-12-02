@@ -69,11 +69,16 @@ export async function initLanyard(container: HTMLElement) {
   fillLight.position.set(-6, -2, 6);
   scene.add(fillLight);
 
+  if (document.fonts) {
+    await document.fonts.ready;
+  }
+
   // 4. Create Card & Strap Meshes
-  const { cardMesh, materials } = createCardMesh();
+  const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+  const { cardMesh, materials } = createCardMesh(maxAnisotropy);
   scene.add(cardMesh);
 
-  const { strapMesh, updateStrap, dispose: disposeStrap } = createStrapMesh();
+  const { strapMesh, updateStrap, updateResolution, dispose: disposeStrap } = createStrapMesh(width, height);
   scene.add(strapMesh);
 
   // 5. Initialize Physics
@@ -209,6 +214,7 @@ export async function initLanyard(container: HTMLElement) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    updateResolution(w, h);
   }
   window.addEventListener('resize', handleResize);
 

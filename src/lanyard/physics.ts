@@ -23,18 +23,18 @@ export async function createPhysics(): Promise<PhysicsSystem> {
   const gravity = { x: 0.0, y: -25.0, z: 0.0 };
   const world = new RAPIER.World(gravity);
 
-  // 1. Fixed anchor at top of hero view (y = 3.8)
-  const fixedPos = { x: 0.0, y: 3.8, z: 0.0 };
+  // 1. Fixed anchor at top of hero view (y = 2.95, tepat di tepi atas canvas / garis hairline bar mikro)
+  const fixedPos = { x: 0.0, y: 2.95, z: 0.0 };
   const fixedDesc = RAPIER.RigidBodyDesc.fixed().setTranslation(fixedPos.x, fixedPos.y, fixedPos.z);
   const fixed = world.createRigidBody(fixedDesc);
 
   // 2. Intermediate rope joints (j1, j2, j3)
-  // Length per segment is 0.6 (total strap length 1.8) so the card rests right in the upper-middle hero area
-  const segLen = 0.6;
-  const segmentMass = 0.4;
+  // Total strap length ~1.35 sehingga kartu beristirahat di posisi tengah hero yang seimbang
+  const segLen = 0.45;
+  const segmentMass = 0.5;
 
   const j1Desc = RAPIER.RigidBodyDesc.dynamic()
-    .setTranslation(0.04, 3.4, 0.02)
+    .setTranslation(0.02, 2.5, 0.02)
     .setLinearDamping(2.5)
     .setAngularDamping(2.5)
     .setAdditionalMass(segmentMass);
@@ -42,7 +42,7 @@ export async function createPhysics(): Promise<PhysicsSystem> {
   world.createCollider(RAPIER.ColliderDesc.ball(0.08), j1);
 
   const j2Desc = RAPIER.RigidBodyDesc.dynamic()
-    .setTranslation(-0.04, 3.0, -0.02)
+    .setTranslation(-0.02, 2.05, -0.02)
     .setLinearDamping(2.5)
     .setAngularDamping(2.5)
     .setAdditionalMass(segmentMass);
@@ -50,7 +50,7 @@ export async function createPhysics(): Promise<PhysicsSystem> {
   world.createCollider(RAPIER.ColliderDesc.ball(0.08), j2);
 
   const j3Desc = RAPIER.RigidBodyDesc.dynamic()
-    .setTranslation(0.02, 2.5, 0.01)
+    .setTranslation(0.01, 1.6, 0.01)
     .setLinearDamping(2.5)
     .setAngularDamping(2.5)
     .setAdditionalMass(segmentMass);
@@ -62,18 +62,18 @@ export async function createPhysics(): Promise<PhysicsSystem> {
   world.createImpulseJoint(RAPIER.JointData.rope(segLen, { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0 }), j1, j2, true);
   world.createImpulseJoint(RAPIER.JointData.rope(segLen, { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0 }), j2, j3, true);
 
-  // 3. Card rigid body: cuboid collider (half-extents 0.8 x 1.125 x 0.02)
-  // Equal mass matching the strap segments prevents Rapier solver constraint slip
+  // 3. Card rigid body: cuboid collider (half-extents 1.25 x 1.75 x 0.015 untuk dimensi 2.5 x 3.5)
+  // Massa yang seimbang dengan rantai mencegah Rapier solver slip
   const cardDesc = RAPIER.RigidBodyDesc.dynamic()
-    .setTranslation(0.0, 1.8, 0.0) // Drops slightly from 1.8 down to resting height 0.65
+    .setTranslation(0.0, 0.5, 0.0) // Jatuh saat dimuat ke posisi y ≈ -0.35
     .setLinearDamping(1.5)
     .setAngularDamping(3.5)
     .setAdditionalMass(segmentMass);
   const card = world.createRigidBody(cardDesc);
-  world.createCollider(RAPIER.ColliderDesc.cuboid(0.8, 1.125, 0.02), card);
+  world.createCollider(RAPIER.ColliderDesc.cuboid(1.25, 1.75, 0.015), card);
 
-  // Spherical joint connecting j3 to the top clip of the card
-  world.createImpulseJoint(RAPIER.JointData.spherical({ x: 0, y: 0, z: 0 }, { x: 0, y: 1.35, z: 0 }), j3, card, true);
+  // Spherical joint connecting j3 to the top clip of the card (clip bar y ≈ 1.95)
+  world.createImpulseJoint(RAPIER.JointData.spherical({ x: 0, y: 0, z: 0 }, { x: 0, y: 1.95, z: 0 }), j3, card, true);
 
   // Fixed timestep physics accumulator
   let accumulator = 0;

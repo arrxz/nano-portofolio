@@ -1,17 +1,17 @@
 import * as THREE from 'three';
 import { createCardTextures } from './textures';
 
-export function createCardMesh(): {
+export function createCardMesh(maxAnisotropy: number = 1): {
   cardMesh: THREE.Group;
   materials: THREE.Material[];
 } {
   const group = new THREE.Group();
-  const { front, back } = createCardTextures();
+  const { front, back } = createCardTextures(maxAnisotropy);
 
-  // Dimensi kartu ID: 1.6 lebar x 2.25 tinggi x 0.02 tebal
-  const cardWidth = 1.6;
-  const cardHeight = 2.25;
-  const cardDepth = 0.02;
+  // Target 3: Perbesar 1.55x (2.5 lebar x 3.5 tinggi x 0.03 tebal, tinggi tampil >= 320px di 1920x1080)
+  const cardWidth = 2.5;
+  const cardHeight = 3.5;
+  const cardDepth = 0.03;
 
   const cardGeo = new THREE.BoxGeometry(cardWidth, cardHeight, cardDepth);
 
@@ -47,25 +47,25 @@ export function createCardMesh(): {
   cardBody.receiveShadow = true;
   group.add(cardBody);
 
-  // Metal clip holding the card to the strap at joint anchor (y ≈ 1.25 to 1.35)
+  // Metal clip holding the card to the strap at joint anchor (y ≈ 1.93)
   const clipGroup = new THREE.Group();
 
   // Horizontal clip bar
-  const clipBarGeo = new THREE.CylinderGeometry(0.045, 0.045, 0.32, 16);
+  const clipBarGeo = new THREE.CylinderGeometry(0.06, 0.06, 0.48, 16);
   const clipMat = new THREE.MeshStandardMaterial({
-    color: 0xc4c4c4,
+    color: 0xd9d9d9,
     metalness: 0.9,
     roughness: 0.25,
   });
   const clipBar = new THREE.Mesh(clipBarGeo, clipMat);
   clipBar.rotation.z = Math.PI / 2;
-  clipBar.position.set(0, 1.2, 0);
+  clipBar.position.set(0, cardHeight / 2 + 0.12, 0);
   clipGroup.add(clipBar);
 
   // Vertical swivel ring connecting to strap
-  const ringGeo = new THREE.TorusGeometry(0.09, 0.025, 12, 24);
+  const ringGeo = new THREE.TorusGeometry(0.12, 0.035, 12, 24);
   const ringMesh = new THREE.Mesh(ringGeo, clipMat);
-  ringMesh.position.set(0, 1.32, 0);
+  ringMesh.position.set(0, cardHeight / 2 + 0.24, 0);
   clipGroup.add(ringMesh);
 
   group.add(clipGroup);

@@ -128,8 +128,28 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* Scroll Hint Indicator (Target 6) */
+@keyframes scrollPulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+.scroll-hint {
+  animation: scrollPulse 2.4s ease-in-out infinite;
+}
+
 /* Reduced Motion Override (R-39) */
 @media (prefers-reduced-motion: reduce) {
+  .scroll-hint {
+    animation: none !important;
+    transform: none !important;
+  }
   *,
   *::before,
   *::after {
